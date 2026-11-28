@@ -30,11 +30,11 @@ def run_verification_tests():
     assert rabin_karp("ABCDEFG", "XYZ") == []
     print("[PASS] Edge cases test")
 
-    # 6. Forced Spurious Hash Collisions (Small prime = 13)
+    # 6. Forced Hash Collisions (Small prime = 13)
     # Using a tiny prime guarantees hash collisions occur, verifying _matches_at() filters them out
     noisy_text = "ABRACADABRA_ABRACADABRA"
     assert rabin_karp(noisy_text, "ABRA", prime=13) == [0, 7, 12, 19]
-    print("[PASS] Spurious hash collision resistance test (prime=13)")
+    print("[PASS] Hash collision resistance test (prime=13)")
 
 
 def test_shakespeare_chunk():
